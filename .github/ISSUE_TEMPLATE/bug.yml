@@ -1,0 +1,49 @@
+name: Bug
+description: Report something broken
+title: "[Bug] "
+labels: ["type:bug"]
+body:
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Phase (if known)
+      options:
+        - "Unknown"
+        - "Phase 0 — Caption spine"
+        - "Phase 1 — Fingerprinting"
+        - "Phase 2 — STT + OCR"
+        - "Phase 3 — Confirmation + Shortcut"
+        - "Phase 4 — Deploy"
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      placeholder: Running `python run.py <url>` crashes with...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      placeholder: CLI should print candidates and add resolved tracks
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Set up .env with valid keys
+        2. Run `python run.py https://www.instagram.com/reel/XXXX/`
+        3. Observe crash
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "macOS, Python 3.12.1, branch phase-0/pipeline"
