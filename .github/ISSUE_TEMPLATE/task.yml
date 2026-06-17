@@ -1,0 +1,66 @@
+name: Task
+description: A well-scoped task with acceptance criteria
+title: "[Phase N] "
+labels: ["type:feature"]
+body:
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Phase
+      options:
+        - "Phase 0 — Caption spine"
+        - "Phase 1 — Fingerprinting"
+        - "Phase 2 — STT + OCR"
+        - "Phase 3 — Confirmation + Shortcut"
+        - "Phase 4 — Deploy"
+        - "Planning / Cross-phase"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - "area:download"
+        - "area:extract"
+        - "area:spotify"
+        - "area:pipeline"
+        - "area:infra"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What needs to be done and why?
+      placeholder: Implement the YtDlpDownloader class that satisfies the ReelDownloader protocol...
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Concrete, testable conditions for "done"
+      placeholder: |
+        - [ ] Given a valid reel URL, returns ReelMetadata with caption populated
+        - [ ] Given an invalid URL, raises DownloadError
+        - [ ] Does not download audio files (Phase 0)
+    validations:
+      required: true
+
+  - type: textarea
+    id: spec
+    attributes:
+      label: Spec reference
+      description: Link to the relevant phase spec section
+      placeholder: "docs/specs/phase-0.md — Module checklist, download.py row"
+
+  - type: textarea
+    id: contracts
+    attributes:
+      label: Contracts touched
+      description: Which protocol interfaces does this task implement or modify?
+      placeholder: "Implements: ReelDownloader. No changes to Pipeline."
